@@ -90,3 +90,4 @@ Plain HTML, CSS and JavaScript with no framework or backend, designed and built 
 - [`styles.css`](styles.css): styling
 
 ---
+Relay is a fictional portfolio piece. All companies, people and figures are illustrative.
