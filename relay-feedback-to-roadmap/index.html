@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relay · Feedback to decisions (demo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header style="background: #1b2440">
+<div style="max-width: 1440px; margin: 0 auto; padding: 14px 48px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; box-sizing: border-box">
+<a href="#dashboard" style="display: flex; align-items: center; gap: 4px; text-decoration: none; color: #fff; font-weight: 800; font-size: 24px; letter-spacing: -0.5px"><span style="color: #f08a4b; font-style: italic">//</span>Relay</a>
+<nav class="nav" style="display: flex; flex-wrap: wrap; gap: 4px">
+<a href="#dashboard">Dashboard</a>
+<a href="#trends">Trends &amp; insights</a>
+<a href="#pipeline">Feedback pipeline</a>
+<a href="#loops">Feedback loops</a>
+<a href="#sources">Data sources</a>
+</nav>
+<div style="margin-left: auto; display: flex; align-items: center; gap: 12px">
+<span style="width: 40px; height: 40px; border-radius: 50%; background: #6a5ae0; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px">JE</span>
+<div><div style="color: #fff; font-weight: 600; font-size: 15px">Jordan Ellis</div><div style="color: #c9d0e4; font-size: 13px">Product Manager</div></div>
+</div>
+</div>
+</header>
+<div class="screen" id="s-dashboard" hidden>
+<main style="max-width: 1440px; margin: 0 auto; padding: 40px 48px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+<div>
+<h1 style="margin: 0 0 6px; font-size: 40px; letter-spacing: -1px">Dashboard</h1>
+<p style="margin: 0; color: #5b6478; font-size: 16px">How customers are doing this week, and what needs your attention</p>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px">
+<div class="card" style="padding: 22px 24px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-weight: 700; font-size: 15px">NPS</div>
+<div style="display: flex; align-items: baseline; gap: 10px"><span style="font-size: 38px; font-weight: 800; letter-spacing: -1px">+30</span><span style="color: #b3361f; font-weight: 600; font-size: 15px">▼2 vs Q3</span></div>
+<div style="display: flex; height: 6px; border-radius: 3px; overflow: hidden"><span style="width: 53.6%; background: #2f7d5b"></span><span style="width: 22.8%; background: #8e97ad"></span><span style="width: 23.6%; background: #c4553e"></span></div>
+<div style="font-size: 13px; color: #5b6478">Promoters 225 · Passives 96 · Detractors 99</div>
+<div style="font-size: 13px; color: #5b6478">Target <b style="color: #1b2440">+35</b></div>
+</div>
+<div class="card" style="padding: 22px 24px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-weight: 700; font-size: 15px">ARR at risk</div>
+<div style="display: flex; align-items: baseline; gap: 10px"><span style="font-size: 38px; font-weight: 800; letter-spacing: -1px">€3.3M</span><span style="color: #b3361f; font-weight: 600; font-size: 15px">▲€0.9M</span></div>
+<div style="font-size: 13px; color: #5b6478; line-height: 1.5">Annual recurring revenue of accounts hit by the top 3 open problems</div>
+</div>
+<div class="card" style="padding: 22px 24px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-weight: 700; font-size: 15px">Weekly active accounts</div>
+<div style="display: flex; align-items: baseline; gap: 10px"><span style="font-size: 38px; font-weight: 800; letter-spacing: -1px">74%</span><span style="color: #b3361f; font-weight: 600; font-size: 15px">▼ from 77%</span></div>
+<div style="font-size: 13px; color: #5b6478; line-height: 1.5">Accounts active on the platform at least once a week</div>
+<div style="font-size: 13px; color: #5b6478">Target <b style="color: #1b2440">80%</b></div>
+</div>
+<div class="card" style="padding: 22px 24px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-weight: 700; font-size: 15px">Feedback follow-up</div>
+<div style="display: flex; align-items: baseline; gap: 10px"><span style="font-size: 38px; font-weight: 800; letter-spacing: -1px">63%</span><span style="color: #1d6b4a; font-weight: 600; font-size: 15px">▲ from 51%</span></div>
+<div style="height: 6px; border-radius: 3px; background: #e7eaf1; position: relative"><span style="position: absolute; left: 0; top: 0; bottom: 0; width: 63%; background: #3346d3; border-radius: 3px"></span><span style="position: absolute; left: 90%; top: -3px; width: 2px; height: 12px; background: #1b2440"></span></div>
+<div style="font-size: 13px; color: #5b6478; line-height: 1.5">Customers with feedback contacted within 14 days · 74 of 117</div>
+<div style="font-size: 13px; color: #5b6478">Target <b style="color: #1b2440">90%</b></div>
+</div>
+</div>
+
+<div class="card" style="padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px">
+<span style="font-weight: 700">Your queue</span>
+<a href="#trends" style="font-size: 15px; font-weight: 600; text-decoration: none">3 signals to triage →</a>
+<a href="#loops" style="font-size: 15px; font-weight: 600; text-decoration: none">28 follow-up drafts to review →</a>
+<a href="#loops" style="font-size: 15px; font-weight: 600; text-decoration: none">2 discovery calls to book →</a>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 24px">
+<section class="card" style="flex: 1 1 520px; min-width: 0; padding: 26px 30px">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-bottom: 1px solid #e3e6ee; padding-bottom: 14px">
+<h2 style="margin: 0; font-size: 24px; letter-spacing: -0.5px">Feedback pipeline</h2>
+<span style="font-size: 12px; color: #5b6478">RICE = Reach × Impact × Confidence ÷ Effort</span>
+</div>
+<div style="display: flex; align-items: center; gap: 16px; padding: 18px 0; border-bottom: 1px solid #e3e6ee">
+<div style="flex: 1; display: flex; flex-direction: column; gap: 6px">
+<div style="font-weight: 700; font-size: 16px">Fix upload rows in the app</div>
+<span style="align-self: flex-start; background: #e1e6fb; color: #2f43b8; font-weight: 600; font-size: 13px; padding: 4px 10px; border-radius: 6px">In progress</span>
+</div>
+<div style="text-align: right"><div style="font-size: 12px; color: #5b6478">Target</div><div style="font-size: 22px; font-weight: 800; color: #1b2440">Jan</div></div>
+</div>
+<div style="display: flex; align-items: center; gap: 16px; padding: 18px 0; border-bottom: 1px solid #e3e6ee">
+<div style="flex: 1; display: flex; flex-direction: column; gap: 6px">
+<div style="font-weight: 700; font-size: 16px">Counterparty recommendations</div>
+<span style="align-self: flex-start; background: #e1e6fb; color: #2f43b8; font-weight: 600; font-size: 13px; padding: 4px 10px; border-radius: 6px">In progress</span>
+</div>
+<div style="text-align: right"><div style="font-size: 12px; color: #5b6478">Target</div><div style="font-size: 22px; font-weight: 800; color: #1b2440">Feb</div></div>
+</div>
+<div style="display: flex; align-items: center; gap: 16px; padding: 18px 0">
+<div style="flex: 1; display: flex; flex-direction: column; gap: 6px">
+<div style="font-weight: 700; font-size: 16px">Clearer role permissions</div>
+<span style="align-self: flex-start; background: #efe7fb; color: #6b3fb8; font-weight: 600; font-size: 13px; padding: 4px 10px; border-radius: 6px">Discovery</span>
+</div>
+<div style="text-align: right"><div style="font-size: 12px; color: #5b6478">RICE</div><div style="font-size: 26px; font-weight: 800; color: #3346d3">36</div></div>
+</div>
+<a href="#pipeline" style="display: inline-block; margin-top: 8px; font-weight: 600; text-decoration: none">View pipeline →</a>
+</section>
+
+<section class="card" style="flex: 1 1 520px; min-width: 0; padding: 26px 30px">
+<div style="border-bottom: 1px solid #e3e6ee; padding-bottom: 14px">
+<h2 style="margin: 0; font-size: 24px; letter-spacing: -0.5px">Customer &amp; product signals</h2>
+<div style="font-size: 13px; color: #5b6478; margin-top: 4px">Biggest changes · last 30 days vs previous 30</div>
+</div>
+<div style="display: flex; align-items: center; gap: 12px; padding: 16px 0; border-bottom: 1px solid #e3e6ee;"><span style="flex: 1; font-weight: 600">Credit limit checks</span><span style="color: #b3361f; font-weight: 700">▲222% mentions</span><span style="background: #dff3f1; color: #0f6b62; font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 5px">Resurfaced</span></div>
+<div style="display: flex; align-items: center; gap: 12px; padding: 16px 0; border-bottom: 1px solid #e3e6ee;"><span style="flex: 1; font-weight: 600">API data export</span><span style="color: #b3361f; font-weight: 700">▲200% mentions</span><span style="background: #efe7fb; color: #6b2fb0; font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 5px">New</span></div>
+<div style="display: flex; align-items: center; gap: 12px; padding: 16px 0; border-bottom: 1px solid #e3e6ee;"><span style="flex: 1; font-weight: 600">RFQ volume</span><span style="color: #b3361f; font-weight: 700">▼12% total RFQs</span><span style="background: #efe7fb; color: #6b2fb0; font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 5px">New</span></div>
+<div style="display: flex; align-items: center; gap: 12px; padding: 16px 0;"><span style="flex: 1; font-weight: 600">Auto trade confirmations</span><span style="color: #1d6b4a; font-weight: 700">▲73% mentions</span><span style="background: #eceef3; color: #4a5265; font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 5px">In pipeline</span></div>
+<a href="#trends" style="display: inline-block; margin-top: 16px; font-weight: 600; text-decoration: none">Open Trends &amp; insights →</a>
+</section>
+</div>
+
+<footer style="font-size: 13px; color: #5b6478; padding-top: 8px">Fictional data · AI outputs are simulated.</footer>
+</main>
+</div>
+<div class="screen" id="s-trends" hidden>
+<main style="max-width: 1440px; margin: 0 auto; padding: 40px 48px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+<div>
+<h1 style="margin: 0 0 6px; font-size: 40px; letter-spacing: -1px">Trends &amp; insights</h1>
+<p style="margin: 0; color: #5b6478; font-size: 16px">What are customers telling us, and what's changing?</p>
+</div>
+
+<section class="card" style="padding: 28px 32px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: flex-end">
+<div>
+<h2 style="margin: 0; font-size: 24px; letter-spacing: -0.5px">Customer &amp; product signals</h2>
+<div style="color: #5b6478; font-size: 14px; margin-top: 4px">Biggest changes in what customers say and what they do · last 30 days vs previous 30</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<span class="sel"><select aria-label="Status" id="sig-filter"><option>All signals (9)</option><option>New or resurfaced (3)</option><option>In pipeline (5)</option><option>Watchlist (1)</option></select><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#5b6478" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></span>
+<span class="sel"><select aria-label="Region"><option>All regions</option></select><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#5b6478" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></span>
+</div>
+</div>
+<div style="overflow-x: auto">
+<table class="t">
+<thead><tr>
+<th scope="col" style="width: 22%">Topic</th>
+<th scope="col" style="width: 35%">What changed</th>
+<th scope="col" style="width: 15%">Source</th>
+<th scope="col" style="width: 13%">Type</th>
+<th scope="col" style="width: 15%">Status</th>
+</tr></thead>
+<tbody>
+<tr><th scope="row" style="background: #f6f7fe; box-shadow: inset 4px 0 0 #3346d3">Credit limit checks</th><td style="background: #f6f7fe">Mentions 9 → 29 <span class="dn">▲222%</span></td><td style="background: #f6f7fe"><span style="font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 5px; white-space: nowrap; border: 1px solid #d6dae5; color: #2e3650">Feedback</span></td><td style="background: #f6f7fe"><span style="font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 5px; white-space: nowrap; background: #e7ecfd; color: #2f43b8">Feature gap</span></td><td style="background: #f6f7fe"><span class="st res">Resurfaced</span></td></tr>
+<tr><th scope="row">RFQ volume</th><td>Total RFQs <span class="dn">▼12%</span> over 6 weeks</td><td><span style="font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 5px; white-space: nowrap; border: 1px solid #d6dae5; color: #2e3650">Usage</span></td><td><span style="font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 5px; white-space: nowrap; background: #e7ecfd; color: #2f43b8">Usage drop</span></td><td><span class="st new">New</span></td></tr>
+<tr><th scope="row">Deal upload</th><td>Completed uploads <span class="up">▲13%</span> since fix · mentions 30 → 46</td><td><span style="font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 5px; white-space: nowrap; border: 1px solid #d6dae5; color: #2e3650">Feedback + usage</span></td><td><span style="font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 5px; white-space: nowrap; background: #e7ecfd; color: #2f43b8">Bug</span></td><td><span class="st inp">In pipeline</span></td></tr>
+<tr><th scope="row">Auto trade confirmations</th><td>Usage 70% → 79% · mentions 22 → 38</td><td><span style="font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 5px; white-space: nowrap; border: 1px solid #d6dae5; color: #2e3650">Feedback + usage</span></td><td><span style="font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 5px; white-space: nowrap; background: #e7ecfd; color: #2f43b8">Praise</span></td><td><span class="st inp">In pipeline</span></td></tr>
+<tr><th scope="row">User roles &amp; permissions</th><td>Mentions 10 → 24 <span class="dn">▲140%</span></td><td><span style="font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 5px; white-space: nowrap; border: 1px solid #d6dae5; color: #2e3650">Feedback</span></td><td><span style="font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 5px; white-space: nowrap; background: #e7ecfd; color: #2f43b8">Usability</span></td><td><span class="st inp">In pipeline</span></td></tr>
+<tr><th scope="row">Counterparty discovery</th><td>Trade ratio 26% → 22% · mentions 25 → 33</td><td><span style="font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 5px; white-space: nowrap; border: 1px solid #d6dae5; color: #2e3650">Feedback + usage</span></td><td><span style="font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 5px; white-space: nowrap; background: #e7ecfd; color: #2f43b8">Feature gap</span></td><td><span class="st inp">In pipeline</span></td></tr>
+<tr><th scope="row">Portfolio view</th><td>Opens per account <span class="dn">▼21%</span> · mentions 8 → 12</td><td><span style="font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 5px; white-space: nowrap; border: 1px solid #d6dae5; color: #2e3650">Feedback + usage</span></td><td><span style="font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 5px; white-space: nowrap; background: #e7ecfd; color: #2f43b8">Usability</span></td><td><span class="st inp">In pipeline</span></td></tr>
+<tr><th scope="row">API data export</th><td>Mentions 3 → 9 <span class="dn">▲200%</span></td><td><span style="font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 5px; white-space: nowrap; border: 1px solid #d6dae5; color: #2e3650">Feedback</span></td><td><span style="font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 5px; white-space: nowrap; background: #e7ecfd; color: #2f43b8">Bug</span></td><td><span class="st new">New</span></td></tr>
+<tr><th scope="row">Market data charts</th><td>Mentions 11 → 14 <span class="dn">▲27%</span></td><td><span style="font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 5px; white-space: nowrap; border: 1px solid #d6dae5; color: #2e3650">Feedback</span></td><td><span style="font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 5px; white-space: nowrap; background: #e7ecfd; color: #2f43b8">Performance</span></td><td><span class="st" style="background: #fbefd2; color: #7a4a06">Watchlist</span></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section class="card" style="padding: 28px 32px; display: flex; flex-direction: column; gap: 16px">
+<div>
+<div style="font-size: 12px; font-weight: 700; color: #5b6478; text-transform: uppercase; letter-spacing: 0.6px">Selected signal</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 6px">
+<h2 style="margin: 0; font-size: 26px; letter-spacing: -0.5px">Credit limit checks</h2>
+<span class="st res" style="font-size: 13px; padding: 4px 9px">Resurfaced</span>
+</div>
+</div>
+<div style="background: #eef1fc; border: 1px solid #d8dffa; border-radius: 12px; padding: 20px 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="font-size: 12px; font-weight: 700; color: #2f43b8; text-transform: uppercase; letter-spacing: 0.6px"><span style="background: #dfe5fb; font-size: 11px; padding: 1px 6px; border-radius: 4px; margin-right: 6px">AI</span>Summary</div>
+<div style="font-size: 21px; font-weight: 700; letter-spacing: -0.3px">Traders only find out they've hit a credit limit after sending an RFQ.</div>
+<div style="font-size: 15px; line-height: 1.6; color: #2e3650; max-width: 980px">The RFQ form doesn't show how much credit is left with each counterparty. Traders send requests that can't be filled, learn about the block afterwards, and re-send to other counterparties while prices move. Mostly affects accounts that trade daily with many counterparties, and has been rising since October.</div>
+<div style="display: flex; flex-wrap: wrap; border-top: 1px solid #d8dffa; padding-top: 14px">
+<div style="padding-right: 28px; border-right: 1px solid #d8dffa; margin-right: 28px;"><div style="display: flex; align-items: baseline; gap: 8px"><span style="font-size: 26px; font-weight: 800">29</span><span style="font-size: 13px; font-weight: 700; color: #b3361f">▲ from 9</span></div><div style="font-size: 13px; color: #5b6478">Mentions in 30 days</div></div>
+<div style="padding-right: 28px; border-right: 1px solid #d8dffa; margin-right: 28px;"><div style="display: flex; align-items: baseline; gap: 8px"><span style="font-size: 26px; font-weight: 800">64</span></div><div style="font-size: 13px; color: #5b6478">Accounts affected</div></div>
+<div style="padding-right: 28px;"><div style="display: flex; align-items: baseline; gap: 8px"><span style="font-size: 26px; font-weight: 800">€0.3M</span></div><div style="font-size: 13px; color: #5b6478">ARR at risk · cited in 2 lost deals</div></div>
+</div>
+</div>
+<div style="font-size: 13px; color: #7a4a06; margin-top: -6px"><b>Raised before:</b> dismissed 14 Aug as “low volume, 9 mentions a month.” Mentions have more than tripled since. <a href="#" data-demo style="font-weight: 600; text-decoration: none">View history</a></div>
+
+<div style="background: #f7f8fb; border: 1px solid #e3e6ee; border-radius: 12px; padding: 14px 18px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
+<span style="font-size: 12px; font-weight: 700; color: #5b6478; text-transform: uppercase; letter-spacing: 0.6px; margin-right: 6px">Customer evidence · 29 records</span>
+<span id="ev-chips" style="display:contents"></span>
+</div>
+<div id="ev-box" hidden style="flex-direction: column; gap: 10px"><div id="ev-rows" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px"></div><div style="display: flex; justify-content: space-between; font-size: 13px; color: #5b6478"><span>Showing <span id="ev-lab"></span></span><a href="#" data-demo data-demo style="font-weight: 600; text-decoration: none">Open all in feedback inbox ↗</a></div></div>
+</div>
+
+<div>
+<div style="font-weight: 700; font-size: 17px; margin-bottom: 10px">Suggested actions</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<label class="idea">
+<input type="radio" name="credit-idea" value="Remaining credit on the RFQ form" checked style="margin-top: 3px; accent-color: #3346d3">
+<span style="display: flex; flex-direction: column; gap: 4px"><span style="font-weight: 600"><span style="background: #dfe5fb; color: #2f43b8; font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 4px; margin-right: 6px">AI</span>Remaining credit on the RFQ form</span><span style="font-size: 14px; color: #5b6478">Show available credit before the RFQ is sent.</span></span>
+</label>
+<label class="idea">
+<input type="radio" name="credit-idea" value="Credit limit warning" style="margin-top: 3px; accent-color: #3346d3">
+<span style="display: flex; flex-direction: column; gap: 4px"><span style="font-weight: 600"><span style="background: #dfe5fb; color: #2f43b8; font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 4px; margin-right: 6px">AI</span>Credit limit warning</span><span style="font-size: 14px; color: #5b6478">Warn when an RFQ would exceed the limit.</span></span>
+</label>
+</div>
+</div>
+
+<div style="border-top: 1px solid #e3e6ee; padding-top: 18px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+<a href="#pipeline" id="add-pl" style="background: #3346d3; color: #fff; text-decoration: none; font-weight: 600; padding: 11px 18px; border-radius: 8px; font-size: 14px">Add to pipeline</a>
+<button style="font: inherit; font-weight: 600; font-size: 14px; border-radius: 8px; padding: 10px 16px; cursor: pointer; color: #1b2440; background: #fff; border: 1px solid #d6dae5" id="to-watch">Watchlist</button>
+<button style="font: inherit; font-weight: 600; font-size: 14px; border-radius: 8px; padding: 10px 16px; cursor: pointer; color: #1b2440; background: #fff; border: 1px solid #d6dae5" id="to-dismiss">Dismiss</button>
+</div>
+</section>
+
+<footer style="font-size: 13px; color: #5b6478">Fictional data · AI outputs are simulated.</footer>
+</main>
+</div>
+<div class="screen" id="s-pipeline" hidden>
+<main style="max-width: 1440px; margin: 0 auto; padding: 40px 48px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+<div>
+<h1 style="margin: 0 0 6px; font-size: 40px; letter-spacing: -1px">Feedback pipeline</h1>
+<p style="margin: 0; color: #5b6478; font-size: 16px">What are we doing about customer feedback, and where is it now? · RICE = Reach × Impact × Confidence ÷ Effort</p>
+<details style="margin-top: 12px; font-size: 14px"><summary style="color: #3346d3; font-weight: 600; cursor: pointer">How items move</summary>
+<p style="margin: 8px 0 10px; color: #5b6478">Stages sync from Jira, so cards move when the epic moves. Relay adds the RICE score and the measured result.</p>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; gap: 12px"><span style="font-size: 13px; font-weight: 600; padding: 3px 10px; border-radius: 6px; white-space: nowrap; background: #eceef4; color: #2e3650">Backlog</span><span style="color: #1b2440">Ranked by RICE. Starting discovery drafts the PRD.</span></div>
+<div style="display: flex; align-items: center; gap: 12px"><span style="font-size: 13px; font-weight: 600; padding: 3px 10px; border-radius: 6px; white-space: nowrap; background: #efe7fb; color: #6b3fb8">Discovery</span><span style="color: #1b2440">PRD drafted, Jira epic created, hypothesis checked with data.</span></div>
+<div style="display: flex; align-items: center; gap: 12px"><span style="font-size: 13px; font-weight: 600; padding: 3px 10px; border-radius: 6px; white-space: nowrap; background: #e1e6fb; color: #2f43b8">In progress</span><span style="color: #1b2440">The epic moves to In progress in Jira.</span></div>
+<div style="display: flex; align-items: center; gap: 12px"><span style="font-size: 13px; font-weight: 600; padding: 3px 10px; border-radius: 6px; white-space: nowrap; background: #e3f4e8; color: #1f6b3a">Released</span><span style="color: #1b2440">Result measured 30 days after release, in Shipped this quarter.</span></div>
+</div></details>
+</div>
+
+
+
+<section><div id="pl-cols" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px"></div></section>
+
+<section class="card" id="pl-detail" style="padding: 28px 32px; display: flex; flex-direction: column; gap: 20px"></section>
+
+
+<section class="card" style="padding: 28px 32px; display: flex; flex-direction: column; gap: 18px">
+<div>
+<h2 style="margin: 0; font-size: 24px; letter-spacing: -0.5px">Shipped this quarter</h2>
+<div style="color: #5b6478; font-size: 14px; margin-top: 4px">Goal set when each item entered the pipeline · result measured 30 days after shipping</div>
+</div>
+<div style="overflow-x: auto">
+<table class="t">
+<thead><tr>
+<th scope="col" style="width: 20%">Shipped</th>
+<th scope="col" style="width: 22%">Customer problem</th>
+<th scope="col" style="width: 26%">Goal</th>
+<th scope="col" style="width: 8%">Result</th>
+<th scope="col" style="width: 13%">Progress to goal</th>
+<th scope="col" style="width: 10%">Status</th>
+</tr></thead>
+<tbody>
+<tr data-ship="Deal upload error messages"><th scope="row">Deal upload error messages</th><td style="color: #5b6478; white-space: nowrap">Upload stops at the first bad row</td><td>Upload support tickets / month: 40 → 15</td><td style="font-weight: 700; white-space: nowrap">19</td><td><div style="height: 8px; border-radius: 4px; background: #e7eaf1"><div style="width: 84%; height: 8px; border-radius: 4px; background: #3346d3"></div></div></td><td><span style="background: #e7ecfd; color: #2f43b8; font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 5px; white-space: nowrap">On track</span></td></tr>
+<tr data-ship="Counterparty onboarding"><th scope="row">Counterparty onboarding</th><td style="color: #5b6478; white-space: nowrap">Too few counterparties to quote</td><td>Trades / week: 410 → 460</td><td style="font-weight: 700; white-space: nowrap">472</td><td><div style="height: 8px; border-radius: 4px; background: #e7eaf1"><div style="width: 100%; height: 8px; border-radius: 4px; background: #2f7d5b"></div></div></td><td><span style="background: #e3f5ee; color: #1d6b4a; font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 5px; white-space: nowrap">Hit target</span></td></tr>
+<tr data-ship="Auto trade confirmations"><th scope="row">Auto trade confirmations</th><td style="color: #5b6478; white-space: nowrap">Chasing confirmations by hand</td><td>Manual confirmations / month: 1,200 → 600</td><td style="font-weight: 700; white-space: nowrap">540</td><td><div style="height: 8px; border-radius: 4px; background: #e7eaf1"><div style="width: 100%; height: 8px; border-radius: 4px; background: #2f7d5b"></div></div></td><td><span style="background: #e3f5ee; color: #1d6b4a; font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 5px; white-space: nowrap">Hit target</span></td></tr>
+<tr data-ship="Fee breakdown"><th scope="row">Fee breakdown</th><td style="color: #5b6478; white-space: nowrap">Fees unclear before trading</td><td>Fee questions to support / month: 25 → 10</td><td style="font-weight: 700; white-space: nowrap">9</td><td><div style="height: 8px; border-radius: 4px; background: #e7eaf1"><div style="width: 100%; height: 8px; border-radius: 4px; background: #2f7d5b"></div></div></td><td><span style="background: #e3f5ee; color: #1d6b4a; font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 5px; white-space: nowrap">Hit target</span></td></tr>
+<tr data-ship="Price alert snooze"><th scope="row">Price alert snooze</th><td style="color: #5b6478; white-space: nowrap">Too many price alerts</td><td>Daily alert users: 520 → 600</td><td style="font-weight: 700; white-space: nowrap">495</td><td><div style="height: 8px; border-radius: 4px; background: #e7eaf1"><div style="width: 2%; height: 8px; border-radius: 4px; background: #c4553e"></div></div></td><td><span style="background: #fcefec; color: #a3321f; font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 5px; white-space: nowrap">Missed</span></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<footer style="font-size: 13px; color: #5b6478">Fictional data · AI outputs are simulated.</footer>
+</main>
+</div>
+<div class="screen" id="s-loops" hidden>
+<main style="max-width: 1440px; margin: 0 auto; padding: 40px 48px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+<div>
+<h1 style="margin: 0 0 6px; font-size: 40px; letter-spacing: -1px">Feedback loops</h1>
+<p style="margin: 0; color: #5b6478; font-size: 16px">Which customers should you follow up with, to close the loop or learn what would help?</p>
+</div>
+
+<div class="card" style="padding: 20px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px">
+<div style="font-weight: 700">Follow-up progress <span style="font-weight: 500; color: #5b6478">· within the last 90 days</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto">
+<span style="background: #eceef3; color: #4a5265; font-weight: 600; font-size: 14px; padding: 7px 12px; border-radius: 8px">New 15</span>
+<span style="color: #8e97ad; align-self: center">→</span>
+<span style="background: #fbefd2; color: #7a4a06; font-weight: 600; font-size: 14px; padding: 7px 12px; border-radius: 8px">Draft ready <span id="f-draft">28</span></span>
+<span style="color: #8e97ad; align-self: center">→</span>
+<span style="background: #e7ecfd; color: #2f43b8; font-weight: 600; font-size: 14px; padding: 7px 12px; border-radius: 8px">Contacted <span id="f-cont">52</span></span>
+<span style="color: #8e97ad; align-self: center">→</span>
+<span style="background: #e3f5ee; color: #1d6b4a; font-weight: 600; font-size: 14px; padding: 7px 12px; border-radius: 8px">Loop closed <span id="f-closed">22</span></span>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<span class="sel"><select aria-label="Follow-up type" id="lp-type"><option value="">All follow-up types</option><option>Close the loop</option><option>Discovery call</option><option>Test an idea</option><option>Tell us more</option></select><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#5b6478" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></span>
+<input id="lp-q" aria-label="Search" placeholder="Search people, companies or feedback" style="flex: 1 1 280px; font: inherit; font-size: 14px; border: 1px solid #d6dae5; border-radius: 8px; padding: 0 14px; height: 42px; box-sizing: border-box">
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start"><div class="card" style="flex: 1 1 340px; max-width: 400px; overflow: hidden"><div style="padding: 12px 18px; background: #f7f8fb; border-bottom: 1px solid #e3e6ee; font-size: 13px; color: #5b6478"><span id="lp-count">43</span> awaiting follow-up</div><div id="lp-list"></div></div><div class="card" id="lp-detail" style="flex: 999 1 560px; min-width: 0; padding: 26px 28px; display: flex; flex-direction: column; gap: 18px"></div></div>
+<footer style="font-size: 13px; color: #5b6478">Fictional data · AI outputs are simulated.</footer>
+</main>
+</div>
+<div class="screen" id="s-sources" hidden>
+<main style="max-width: 1440px; margin: 0 auto; padding: 40px 48px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+<div>
+<h1 style="margin: 0 0 6px; font-size: 40px; letter-spacing: -1px">Data sources</h1>
+<p style="margin: 0; color: #5b6478; font-size: 16px">Where the data comes from, how it's combined, and how the AI is checked.</p>
+</div>
+<a href="#trends" style="background: #3346d3; color: #fff; text-decoration: none; font-weight: 600; padding: 12px 20px; border-radius: 8px; font-size: 15px">Open Trends &amp; insights →</a>
+</div>
+
+<section class="card" style="padding: 24px 28px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-size: 22px; letter-spacing: -0.5px">Connected sources</h2>
+<div style="overflow-x: auto">
+<table class="t">
+<thead><tr>
+<th scope="col" style="width: 17%">Source</th>
+<th scope="col" style="width: 31%">What it adds</th>
+<th scope="col" style="width: 22%">Records (last 90 days)</th>
+<th scope="col" style="width: 12%">Sync</th>
+<th scope="col" style="width: 18%">Used in</th>
+</tr></thead>
+<tbody>
+<tr><th scope="row">CRM</th><td>Accounts, segment, ARR, renewal dates, lost-deal reasons</td><td>380 accounts · 18 lost deals</td><td>Daily</td><td>ARR at risk, signals, follow-ups</td></tr>
+<tr><th scope="row">Gong</th><td>Recorded sales and customer calls, with transcripts</td><td>118 calls</td><td>Daily</td><td>Signals</td></tr>
+<tr><th scope="row">NPS survey</th><td>Scores and comments</td><td>420 responses from 296 accounts</td><td>Quarterly wave</td><td>NPS, signals, follow-ups</td></tr>
+<tr><th scope="row">Support desk</th><td>Support tickets, tags and resolution time</td><td>76 tickets</td><td>Hourly</td><td>Signals</td></tr>
+<tr><th scope="row">User interviews</th><td>Discovery interview notes</td><td>51 interviews</td><td>Manual upload</td><td>Signals</td></tr>
+<tr><th scope="row">Product usage</th><td>Feature usage, weekly active accounts, RFQs, upload success</td><td>6,307 RFQs</td><td>Daily</td><td>Usage, signals</td></tr>
+</tbody>
+</table>
+</div>
+<div style="font-size: 14px; color: #5b6478; line-height: 1.6">34 of 51 interviews mention at least one tracked feature.<br><b style="color: #1b2440">Account matching:</b> 96% of records match a CRM account automatically. The rest go to a review queue.</div>
+</section>
+
+<section class="card" style="padding: 24px 28px; display: flex; flex-direction: column; gap: 20px">
+<div>
+<h2 style="margin: 0; font-size: 22px; letter-spacing: -0.5px">Can you trust the AI topic tags?</h2>
+<div style="font-size: 15px; color: #2e3650; margin-top: 6px; line-height: 1.55">The AI tags every record with a topic, such as Credit limit checks. Every signal on Trends is built from those tags. To test them, a PM tagged 30 records by hand, and we compared the AI's tags with theirs.</div>
+<div style="font-size: 13px; color: #5b6478; margin-top: 4px">Illustrative check · 30 records · Dec 15</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
+<div style="background: #f4f5f8; border-radius: 10px; padding: 18px 20px"><div style="font-weight: 700">AI tag matches the PM</div><div style="font-size: 34px; font-weight: 800; color: #3346d3; margin: 6px 0">87%</div><div style="font-size: 13px; color: #5b6478; line-height: 1.5">26 of 30 records got the same topic. Target: 80%.</div></div>
+<div style="background: #f4f5f8; border-radius: 10px; padding: 18px 20px"><div style="font-weight: 700">Keyword search alone</div><div style="font-size: 34px; font-weight: 800; color: #3346d3; margin: 6px 0">63%</div><div style="font-size: 13px; color: #5b6478; line-height: 1.5">19 of 30. Shows the AI adds value over simple word matching.</div></div>
+<div style="background: #f4f5f8; border-radius: 10px; padding: 18px 20px"><div style="font-weight: 700">Sent to a PM to check</div><div style="font-size: 34px; font-weight: 800; color: #3346d3; margin: 6px 0">9%</div><div style="font-size: 13px; color: #5b6478; line-height: 1.5">Records where the AI is less than 70% sure. They wait in a review queue.</div></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; border-top: 1px solid #e3e6ee; padding-top: 18px">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="font-weight: 700">What the PM does · about 15 minutes a week</div>
+<div style="display: flex; gap: 12px; align-items: flex-start"><span style="flex: none; width: 26px; height: 26px; border-radius: 50%; background: #e1e6fb; color: #2f43b8; font-weight: 700; font-size: 13px; display: flex; align-items: center; justify-content: center">1</span><div><div style="font-weight: 600">Review the queue</div><div style="font-size: 14px; color: #5b6478; line-height: 1.5">Confirm or fix the tags the AI wasn’t sure about. 7 waiting this week.</div></div></div>
+<div style="display: flex; gap: 12px; align-items: flex-start"><span style="flex: none; width: 26px; height: 26px; border-radius: 50%; background: #e1e6fb; color: #2f43b8; font-weight: 700; font-size: 13px; display: flex; align-items: center; justify-content: center">2</span><div><div style="font-weight: 600">Fix the topic definition</div><div style="font-size: 14px; color: #5b6478; line-height: 1.5">When the same mistake repeats, add the missing words to the topic, so the AI learns it.</div></div></div>
+<div style="display: flex; gap: 12px; align-items: flex-start"><span style="flex: none; width: 26px; height: 26px; border-radius: 50%; background: #e1e6fb; color: #2f43b8; font-weight: 700; font-size: 13px; display: flex; align-items: center; justify-content: center">3</span><div><div style="font-weight: 600">Re-check monthly</div><div style="font-size: 14px; color: #5b6478; line-height: 1.5">Tag a fresh set of 30 by hand to confirm accuracy holds.</div></div></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="font-weight: 700">Example: a mistake the PM fixed</div>
+<div style="background: #f4f5f8; border-radius: 8px; padding: 12px 16px; font-size: 15px">“No quotes came back after I sent the RFQ.”</div>
+<div style="display: grid; grid-template-columns: 110px 1fr; row-gap: 6px; font-size: 14px; line-height: 1.5">
+<span style="color: #5b6478">AI tagged it</span><span>Market data <span style="color: #5b6478">(wrong: it’s about counterparties not replying)</span></span>
+<span style="color: #5b6478">PM changed to</span><b>Counterparty discovery</b>
+<span style="color: #5b6478">Fix</span><span>Added “RFQ responses” to the Counterparty discovery definition.</span>
+<span style="color: #5b6478">Result</span><span>On a new set of 30, matches rose from 80% to 87%.</span>
+</div>
+</div>
+</div>
+</section>
+
+<footer style="font-size: 13px; color: #5b6478">Fictional data · AI outputs are simulated.</footer>
+</main>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<aside id="tour" hidden aria-label="Guided tour">
+<div class="n" id="tour-n"></div>
+<div class="h" id="tour-h"></div>
+<div id="tour-t"></div>
+<button class="x" id="tour-x" aria-label="Close tour"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+<div class="bar"><button class="b2" id="tour-back">Back</button><button class="b1" id="tour-next">Next</button></div>
+</aside>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
