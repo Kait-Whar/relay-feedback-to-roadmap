@@ -2,11 +2,11 @@
 
 **An interactive product prototype I designed and built to show how a product manager can collect feedback from the CRM, sales calls, support, surveys and product usage, turn it into insights, and use those insights to drive roadmap decisions and prove whether they worked.**
 
-### ▶️ [Try the live demo →](https://YOUR-USERNAME.github.io/relay-feedback-to-roadmap/)
+### ▶️ [Try the live demo →](https://Kait-Whar.github.io/relay-feedback-to-roadmap/)
 
 *No install or login. A guided tour starts automatically. Follow the* Credit limit checks *signal from Trends & insights into the Feedback pipeline, then close the loop with a customer.*
 
-[![Relay Trends & insights screen](docs/preview.png)](https://YOUR-USERNAME.github.io/relay-feedback-to-roadmap/)
+[![Relay Trends & insights screen](docs/preview.png)](https://Kait-Whar.github.io/relay-feedback-to-roadmap/)
 
 ---
 
@@ -90,5 +90,3 @@ Plain HTML, CSS and JavaScript with no framework or backend, designed and built 
 - [`styles.css`](styles.css): styling
 
 ---
-
-*Relay is a fictional portfolio piece by Kaitlyn Wharfield ([LinkedIn](YOUR-LINKEDIN-URL)). All companies, people and figures are illustrative.*
