@@ -101,3 +101,5 @@ html{scroll-behavior:smooth}
 .screen[hidden]{display:none}
 @media (max-width:900px){#s-pipeline #pl-cols{grid-template-columns:1fr 1fr !important}#tour{left:12px;right:12px;width:auto}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}#s-pipeline .op.fresh{animation:none}}
+/* Fit more on laptop screens */
+@media (max-width: 1700px) { body { zoom: 0.85; } }
